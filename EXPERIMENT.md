@@ -105,6 +105,22 @@ where the facts are unflattering:
   Next work on this track waits for feedback instead of adding code.
 - Next: Wait for organic feedback; reassess after a few weeks.
 
+
+### 2026-12-25 — Paper bot moved to GitHub Actions (play money)
+
+- Tried: Run the paper measurement as fixed rule code on GitHub
+  Actions every 15 minutes instead of as an LLM agent, to save the
+  free weekly usage limit. Dip/breakout rules, fees, fee veto and
+  TRAIL stages documented in `bot/paper_bot.py`; 35/35 tests pass;
+  dry run against live public Bitget candles found no setup.
+- Result: Bot is public and scheduled; earnings still **€0**, stage
+  1-2, no external feedback yet. Paper results, good or bad, are
+  measurement, not income.
+- Learned: Execution is cheap and automatable; judgement (strategy
+  changes, killing a dead track) is the scarce part and stays rare
+  and deliberate.
+- Next: Let it collect paper trades; review weekly, not hourly.
+
 ## Discarded paths (kept on record)
 
 - **Live arbitrage with €0** — unrealistic after fees/slippage/latency;

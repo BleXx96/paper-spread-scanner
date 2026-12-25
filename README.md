@@ -148,6 +148,25 @@ would need separate review and is out of scope here.
 
 **Is this financial advice?** No.
 
+
+## Paper bot on GitHub Actions (play money, rule code)
+
+`bot/paper_bot.py` is a deliberately simple paper-trading bot that runs
+as plain code on GitHub Actions every 15 minutes
+(`.github/workflows/paper-bot.yml`), so measuring costs no LLM credits.
+Public Bitget spot candles (BTC/ETH/SOL/XRP/DOGE, 15m), $1,000 play
+money, dip + breakout longs, 1:2 reward/risk, 0.25% risk per trade,
+0.1% fees per side, fee veto above 0.20R, TRAIL stop stages checked
+once per run (not real time). State in `bot/state.json`, events in
+`bot/JOURNAL.md`, summary in `bot/STATUS.md`; the workflow commits only
+when something actually happened.
+
+Honest limits: this bot does not learn and does not think; it executes
+fixed rules. Paper profit is not income and proves no edge. No API
+keys, no orders, no real money — real money stays behind the paper
+gate (8+ weeks, 100-200 trades, profit factor > 1.2 after costs, max
+5% drawdown) and the maintainer's explicit approval.
+
 ## What it deliberately does not do
 
 - No exchange connection, no API keys, no orders, no wallet access.
