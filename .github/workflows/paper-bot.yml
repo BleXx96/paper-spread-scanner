@@ -1,13 +1,20 @@
 name: paper-bot
+
+# Agent factory: rule agents from fabrik/aufgaben.json, paper only.
+# Play money, public prices, no API keys, no orders. Plain code on
+# GitHub so it costs no LLM credits. HANDEL is the only paper trader.
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
   group: paper-bot
   cancel-in-progress: false
+
 jobs:
   paper-bot:
     runs-on: ubuntu-latest
@@ -16,16 +23,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run paper bot (one 15m check)
-        run: python3 bot/paper_bot.py
+      - name: Run agent factory (one 15m check)
+        run: python3 fabrik/erzeuger.py
       - name: Commit state only if something changed
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add bot/state.json bot/JOURNAL.md bot/STATUS.md
+          git add -A bot fabrik
           if git diff --cached --quiet; then
             echo "No event this run, nothing to commit."
           else
-            git commit -m "paper-bot: state update (play money)"
+            git commit -m "fabrik: state update (play money)"
             git push
           fi
