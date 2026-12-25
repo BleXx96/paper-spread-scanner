@@ -1,1 +1,8 @@
-{"balance":1000.0,"closed":[],"day":null,"day_start_equity":1000.0,"next_id":1,"open":[]}
+{
+  "balance": 1000.0,
+  "closed": [],
+  "day": "2026-12-25",
+  "day_start_equity": 1000.0,
+  "next_id": 1,
+  "open": []
+}
