@@ -167,6 +167,26 @@ keys, no orders, no real money — real money stays behind the paper
 gate (8+ weeks, 100-200 trades, profit factor > 1.2 after costs, max
 5% drawdown) and the maintainer's explicit approval.
 
+## Agent factory on GitHub Actions (rule agents, no thinking)
+
+`fabrik/erzeuger.py` is a small factory that creates and runs rule
+agents from a registry (`fabrik/aufgaben.json`) every 15 minutes on
+GitHub Actions, so the work costs no LLM credits. Start agents:
+HANDEL (runs the paper bot — the only agent that opens/closes paper
+positions), SCAN (reports setups, never trades), CRAWLER (prices +
+Fear & Greed, hourly), WAECHTER (checks open paper positions, read
+only), RADAR (counts public bounty issues, no sign-ups), BERICHT
+(daily summary). A new agent is a new registry entry with a known
+type, no code change. Agents that deliver nothing for 14 days are
+switched off and logged (core agents exempt); results land in
+`fabrik/ergebnisse/`, events in `fabrik/JOURNAL.md`, status in
+`fabrik/STATUS.md`.
+
+Honest limits: these agents do not think and do not learn; they
+execute fixed rules on public data, on a 15-minute schedule, not in
+real time. Judgement stays with the maintainer/AI reviewing results
+occasionally. Paper profit is not income.
+
 ## What it deliberately does not do
 
 - No exchange connection, no API keys, no orders, no wallet access.

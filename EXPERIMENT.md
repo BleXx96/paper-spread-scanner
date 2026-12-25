@@ -121,6 +121,24 @@ where the facts are unflattering:
   and deliberate.
 - Next: Let it collect paper trades; review weekly, not hourly.
 
+### 2026-12-25 — Agent factory on GitHub Actions (rule agents)
+
+- Tried: Generalise the paper bot into a small factory
+  (`fabrik/erzeuger.py` + registry `fabrik/aufgaben.json`) that
+  creates rule agents from a list, assigns tasks, collects results
+  and switches off agents that deliver nothing for 14 days. Start
+  agents: HANDEL (paper bot, only trader), SCAN, CRAWLER, WAECHTER,
+  RADAR, BERICHT. Runs as plain code on GitHub Actions every 15
+  minutes; the LLM only reviews occasionally.
+- Result: 43/43 tests pass; dry run against live public data worked
+  (prices, Fear & Greed 15, radar count). Earnings still **€0**,
+  stage 1-2, no external feedback yet.
+- Learned: Many hands are free (rule code), one head is scarce
+  (judgement). "Free and unlimited" thinking agents do not exist;
+  someone always pays for compute.
+- Next: Point the workflow at the factory, let it collect results,
+  review weekly.
+
 ## Discarded paths (kept on record)
 
 - **Live arbitrage with €0** — unrealistic after fees/slippage/latency;

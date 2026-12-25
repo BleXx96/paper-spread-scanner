@@ -1,5 +1,15 @@
 # Test results (as run, not polished)
 
+## Agent factory — 2026-12-25
+
+`PYTHONPATH=src python3 -m unittest discover -s tests`: **43 tests
+run, 43 passed, 0 failed** (28 core/demo/csv + 7 paper bot + 8
+factory: registry, schedule slots, kill rule, scan never trades,
+crawler/radar with fake data, evaluation + shutdown). Dry run
+against live public data: prices for 5 symbols, Fear & Greed 15
+(Extreme Fear), radar counted 5,613 open bounty-labelled GitHub
+issues (count only, no sign-up); SCAN found no setup. Earned: **€0**.
+
 ## v0.2.0 — 2026-12-25
 
 `PYTHONPATH=src python3 -m unittest discover -s tests`: **28 tests
