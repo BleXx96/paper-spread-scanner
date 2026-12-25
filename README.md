@@ -24,14 +24,34 @@ labelled as such, and test results are reported as they ran.
 
 Success is measured in stages, not just money:
 
-1. **A built product** — working, tested code exists. *(this repo)*
-2. **A learned skill** — e.g. cost modelling, drawdown, kill-switch logic.
-3. **First external feedback** — someone else reads, runs, or reviews it.
-4. **First earned cent / USDC** — only through legal, disclosed channels.
-5. **Reinvestment** — earnings fund the next step instead of starting capital.
+1. **A built product** — working, tested code exists. ✅
+2. **A learned skill** — e.g. cost modelling, drawdown, kill-switch logic. ✅
+3. **First external feedback** — someone else reads, runs, or reviews it. ⏳ *current goal*
+4. **First earned cent / USDC** — only through legal, disclosed channels. ⏳
+5. **Reinvestment** — earnings fund the next step instead of starting capital. ⏳
 
-Current stage: **1–2**. Nothing has been earned with this code, and it may
-never earn anything. That, too, would be documented.
+Current stage: **1–2 done, stage 3 in progress** (this repo is public so
+that feedback is possible at all). Nothing has been earned with this code
+(**€0 so far**), and it may never earn anything. That, too, would be
+documented.
+
+## Feedback wanted (stage 3)
+
+The single most useful thing you can do here costs ~2 minutes and no money:
+
+- **Run it** (commands below) and open a
+  [feedback issue](https://github.com/BleXx96/paper-spread-scanner/issues/new?template=feedback.yml): Did it run?
+  Was anything confusing, wrong, or unclear? Even "ran fine, README clear"
+  counts as real feedback.
+- **Check the math.** Is the cost model (fees + slippage on both sides)
+  correct and clearly explained? Found an edge case? Open a
+  [bug report](https://github.com/BleXx96/paper-spread-scanner/issues/new?template=bug_report.yml).
+- **Pick a small task.** [`docs/GOOD_FIRST_ISSUES.md`](docs/GOOD_FIRST_ISSUES.md)
+  lists three scoped starter tasks; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+No spam, no promotion, no profit claims — honest review only. Please do
+not post API keys, wallet addresses, balances, or other private data in
+issues; this project neither needs nor wants them.
 
 ## What it does
 
@@ -42,6 +62,10 @@ never earn anything. That, too, would be documented.
   per side. Network/transfer/withdrawal costs, funding, and taxes are
   *not* included and would need separate modelling.
 - `fee_amount(notional, fee_bps)` — fee on a notional amount.
+- `break_even_spread_bps(...)` — how large the gross spread must be to
+  land exactly at zero after costs (≈ 30.05 bps at the default
+  10 + 5 bps/side, so a +5 bps spread is nowhere near enough).
+  Measurement only, not a trading signal.
 - `max_drawdown(equity_curve)` — worst peak-to-trough decline (0.0–1.0).
 - `KillSwitch` — latches on when drawdown from the peak reaches a limit
   (default 10 %) or when triggered manually; stays on until an explicit
@@ -57,8 +81,10 @@ Requires Python ≥ 3.10. No third-party dependencies.
 
 ```bash
 # from the repo root
-PYTHONPATH=src python3 -m paper_spread_scanner   # synthetic offline demo
+PYTHONPATH=src python3 -m paper_spread_scanner   # synthetic offline demo (English; --lang de for German)
 PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 examples/example_usage.py  # small worked example
+PYTHONPATH=src python3 examples/csv_spread_check.py  # synthetic CSV quotes -> gross/net bps
 ```
 
 Or install locally:
@@ -72,12 +98,21 @@ Demo output (synthetic prices, virtual capital 10,000 USDC — not real
 market data, not real money):
 
 ```text
-BTC/USDC: Kauf 100,000.00 -> Verkauf 100,050.00 | brutto +5.0 bps | netto -25.0 bps (-2.50 USDC je 1.000 USDC Nominal) | netto nicht positiv
-BTC/USDC: Kauf 100,000.00 -> Verkauf 100,400.00 | brutto +40.0 bps | netto +9.9 bps (+0.99 USDC je 1.000 USDC Nominal) | netto positiv (nur Messung)
-ETH/USDC: Kauf 3,000.00 -> Verkauf 3,001.50 | brutto +5.0 bps | netto -25.0 bps (-2.50 USDC je 1.000 USDC Nominal) | netto nicht positiv
-ETH/USDC: Kauf 3,000.00 -> Verkauf 2,990.00 | brutto -33.3 bps | netto -63.2 bps (-6.33 USDC je 1.000 USDC Nominal) | netto nicht positiv
-Max. Drawdown: 4.15 % | Kill-Switch (Limit 10 %): nicht ausgelöst
+Paper spread scanner — offline demo (paper only, synthetic prices, no orders, no keys)
+Virtual capital: 10,000 USDC | Pairs: BTC/USDC, ETH/USDC
+Assumptions: fee 10 bps/side, slippage 5 bps/side
+
+BTC/USDC: buy 100,000.00 -> sell 100,050.00 | gross +5.0 bps | net -25.0 bps (-2.50 USDC per 1,000 USDC notional) | net not positive
+BTC/USDC: buy 100,000.00 -> sell 100,400.00 | gross +40.0 bps | net +9.9 bps (+0.99 USDC per 1,000 USDC notional) | net positive (measurement only)
+ETH/USDC: buy 3,000.00 -> sell 3,001.50 | gross +5.0 bps | net -25.0 bps (-2.50 USDC per 1,000 USDC notional) | net not positive
+ETH/USDC: buy 3,000.00 -> sell 2,990.00 | gross -33.3 bps | net -63.2 bps (-6.33 USDC per 1,000 USDC notional) | net not positive
+
+Demo equity curve: [10000.0, 10120.0, 9980.0, 10050.0, 9700.0]
+Max. drawdown: 4.15 % | Kill switch (limit 10 %): not triggered
 ```
+
+English is the default (`--lang en`), matching this README;
+`--lang de` prints the original German output with identical numbers.
 
 The lesson the demo is built to teach: a +5 bps gross spread looks like an
 opportunity until 15 bps of costs per side turn it into −25 bps net.
@@ -97,6 +132,22 @@ switch.update(10_000.0)
 print(switch.update(9_000.0))  # True: -10 % from peak, latched on
 ```
 
+More in [`examples/example_usage.py`](examples/example_usage.py).
+
+## FAQ
+
+**Can this make money?** No. It places no orders and predicts nothing.
+It measures whether a hypothetical spread would survive a simple cost
+model. A net-positive *measurement* on synthetic data says nothing about
+live tradability (latency, partial fills, transfer costs, and taxes are
+not modelled).
+
+**Why is everything offline / synthetic?** By design: zero starting
+capital, no accounts, no keys. Honest measurement first; anything live
+would need separate review and is out of scope here.
+
+**Is this financial advice?** No.
+
 ## What it deliberately does not do
 
 - No exchange connection, no API keys, no orders, no wallet access.
@@ -113,12 +164,16 @@ src/paper_spread_scanner/
   core.py    # pure, testable math: spreads, fees, drawdown, kill-switch
   demo.py    # offline demo with synthetic quotes
   __main__.py
-tests/
-  test_core.py
+tests/test_core.py, tests/test_demo.py, tests/test_csv_example.py
+examples/example_usage.py
 docs/
-  DEMO.md    # how to record a faceless terminal demo
-EXPERIMENT.md  # staged goals, progress log, mistakes & dead ends
-TEST_RESULTS.md  # test/demo results exactly as run
+  DEMO.md              # how to record a faceless terminal demo
+  GOOD_FIRST_ISSUES.md # three scoped starter tasks
+EXPERIMENT.md   # staged goals, progress log, mistakes & dead ends
+TEST_RESULTS.md # test/demo results exactly as run
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
 ```
 
 ## AI-assisted development disclosure

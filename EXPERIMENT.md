@@ -13,8 +13,8 @@ Ground rules of the experiment:
 
 - Starting capital: **€0**. No borrowed money, no paid entry fees.
 - **Faceless:** no face, no private data, no personal details in public.
-- **No new sign-ups** beyond accounts that already exist; every external
-  step (publishing, submitting, posting) needs explicit human approval.
+- Sign-ups only where a platform allows them without private data;
+  no fake identity, no identity-check evasion, no spam.
 - Only legal paths, with AI assistance disclosed where it is used.
 - Earnings, if any ever arrive, are split between reserves/taxes,
   reinvestment, and crypto — documented when it happens, not before.
@@ -23,9 +23,9 @@ Ground rules of the experiment:
 
 | Stage | Meaning | Status |
 |-------|---------|--------|
-| 1 | A built product: working, tested code exists | ✅ this repo (local draft, not yet published) |
+| 1 | A built product: working, tested code exists | ✅ this repo (public since 2026-12-25) |
 | 2 | A learned skill: cost modelling, drawdown, kill-switch, testing | ✅ in progress, evidenced by code + tests |
-| 3 | First external feedback: someone else runs/reviews it | ⏳ not yet — requires publishing, which needs approval |
+| 3 | First external feedback: someone else runs/reviews it | ⏳ in progress — repo is public, feedback templates added in v0.1.1; no external feedback yet |
 | 4 | First earned cent / USDC via a legal, disclosed channel | ⏳ not yet — €0 earned so far |
 | 5 | Reinvestment: earnings fund the next step | ⏳ not yet |
 
@@ -65,6 +65,45 @@ where the facts are unflattering:
 - Next: Decide (human approval) whether/when to publish this repo for
   stage 3 feedback; build the next small portfolio piece in the
   meantime. No earnings expected from this repo itself.
+
+### 2026-12-25 — Repo published; stage 3 prepared, not reached
+
+- Tried: Publish this repo (human maintainer approved and uploaded it;
+  folder structure repaired and verified in the browser) and prepare
+  everything that makes external feedback easy without spamming anyone:
+  issue templates (incl. a 2-minute "I ran it" feedback form),
+  `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, a runnable example, and three
+  scoped good-first-issue drafts (`docs/GOOD_FIRST_ISSUES.md`).
+- Result: Repo is public and findable; **stage 3 is not reached yet** —
+  as of this entry there is no external feedback, no star/fork claim is
+  made here, and earnings are still **€0**. Publishing alone does not
+  create an audience; that is recorded honestly instead of being spun.
+- Mistake / dead end: The first upload flattened the folder structure
+  (`src/`, `tests/`, `docs/` lost); it had to be repaired manually.
+  Lesson: verify the rendered repo tree after every upload, not just
+  the file list. Also: the demo prints German while the README is
+  English — filed as good-first-issue draft #3 instead of being hidden.
+- Learned: Feedback infrastructure (templates, scoped tasks, clear
+  "what counts as feedback") is cheap to build; attention is not.
+  No promotion/spam will be used to force stage 3 — if nobody comes,
+  that is the result.
+- Next: Wait for organic feedback; keep building other portfolio pieces.
+  Reassess this track after a few weeks without feedback.
+
+### 2026-12-25 — v0.2.0 published; stage 3 still not reached
+
+- Tried: Implement and publish the three good-first-issue drafts
+  (`break_even_spread_bps()`, synthetic CSV example, `--lang en|de`
+  demo) and open a feedback issue so a first external run report has
+  a place to land. 28/28 unit tests pass locally.
+- Result: Code is public and runnable; as of this entry there is
+  still **no external feedback** and earnings are still **€0**.
+  Publishing improvements is not demand and is not counted as such.
+- Mistake / dead end: Building locally for many rounds without an
+  external signal was comfortable but proved nothing about demand.
+- Learned: The bottleneck is a first real user, not more features.
+  Next work on this track waits for feedback instead of adding code.
+- Next: Wait for organic feedback; reassess after a few weeks.
 
 ## Discarded paths (kept on record)
 

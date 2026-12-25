@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an improvement that keeps this paper-only, offline, and honest.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scope guardrails (see CONTRIBUTING.md): paper only, no live
+        trading, no exchange order placement, no API-key/wallet code, no
+        profit claims, no new dependencies without discussion. Requests
+        outside that scope will be declined — kindly, but declined.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: "e.g. The demo raises a question the API can't answer: …"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change (smallest useful version)
+    validations:
+      required: true
+  - type: dropdown
+    id: willingness
+    attributes:
+      label: Would you be willing to implement it?
+      options:
+        - "Yes — please assign / discuss scope with me"
+        - "Maybe, with guidance (good-first-issue style)"
+        - "No, just suggesting"
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure
+      options:
+        - label: "I used AI assistance for this request"
+          required: false

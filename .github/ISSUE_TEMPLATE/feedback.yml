@@ -1,0 +1,56 @@
+name: "I ran it — feedback"
+description: "Stage-3 feedback: you ran the demo/tests or read the code. 2 minutes, no money, honest review only."
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running this. Even "ran fine, README clear" is real
+        feedback for this €0 experiment. Please do **not** post API keys,
+        wallet addresses, balances, or other private data.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What did you do?
+      options:
+        - Ran the demo (`python -m paper_spread_scanner`)
+        - Ran the tests
+        - Ran the example (`examples/example_usage.py`)
+        - Only read the README / code
+        - Installed it with pip
+    validations:
+      required: true
+  - type: dropdown
+    id: worked
+    attributes:
+      label: Did it work as documented?
+      options:
+        - "Yes, exactly as documented"
+        - "Mostly, with minor confusion"
+        - "No — something failed or was unclear"
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was confusing, wrong, or missing?
+      description: "Be specific if you can: which file/line/output? 'Nothing' is a valid answer."
+      placeholder: "e.g. Demo output is German while README is English…"
+  - type: textarea
+    id: math
+    attributes:
+      label: "Math check (optional)"
+      description: "Does the cost model (fees + slippage on both sides) look correct to you? Any edge case we missed?"
+  - type: input
+    id: python
+    attributes:
+      label: Python version & OS (optional)
+      placeholder: "e.g. Python 3.12, Ubuntu 24.04"
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure
+      options:
+        - label: "I used AI assistance for this feedback (disclose, like the project does)"
+          required: false

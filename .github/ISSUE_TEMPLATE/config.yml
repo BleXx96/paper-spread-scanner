@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Read the experiment log first"
+    url: "https://github.com/BleXx96/paper-spread-scanner/blob/main/EXPERIMENT.md"
+    about: "Staged goals, mistakes, and dead ends — context for most questions."
+  - name: "Good first issues (drafts)"
+    url: "https://github.com/BleXx96/paper-spread-scanner/blob/main/docs/GOOD_FIRST_ISSUES.md"
+    about: "Three scoped starter tasks with acceptance criteria."

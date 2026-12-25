@@ -81,6 +81,26 @@ def net_spread_bps(
     return (effective_sell - effective_buy) / effective_buy * BPS
 
 
+def break_even_spread_bps(
+    fee_bps_per_side: float = 10.0,
+    slippage_bps_per_side: float = 5.0,
+) -> float:
+    """Brutto-Spread in bps, der nach Kosten genau bei null landet.
+
+    Beantwortet ohne Vorwissen: "Wie groß muss der Spread mindestens
+    sein, damit er Gebühren + Slippage beider Seiten überlebt?"
+    Mit Kostenanteil c je Seite gilt (1 + brutto) * (1 - c) == (1 + c),
+    also brutto = 2c / (1 - c). Standardkosten (10 + 5 bps/Seite)
+    ergeben ≈ 30,05 bps — ein +5-bps-Spread reicht dafür bei weitem nicht.
+
+    Nur Messung, kein Handelssignal. Netzwerk-/Transfer-/Withdrawal-
+    Kosten, Funding und Steuern sind NICHT enthalten.
+    """
+    cost_bps = _require_cost_bps(fee_bps_per_side, slippage_bps_per_side)
+    c = cost_bps / BPS
+    return 2.0 * c / (1.0 - c) * BPS
+
+
 def net_spread(
     buy_price: float,
     sell_price: float,

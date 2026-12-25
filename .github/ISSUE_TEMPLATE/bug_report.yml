@@ -1,0 +1,45 @@
+name: Bug report
+description: Something calculates wrong, crashes, or contradicts the docs.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paper-trading measurement only — no orders, no keys. Please do
+        **not** post API keys, wallet addresses, balances, or private data.
+        For spread-math reports, state your fee/slippage assumptions:
+        most "bugs" are unstated cost assumptions.
+  - type: textarea
+    id: repro
+    attributes:
+      label: Exact inputs / minimal reproduction
+      placeholder: |
+        from paper_spread_scanner import net_spread_bps
+        print(net_spread_bps(100_000.0, 100_050.0))
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual output
+      placeholder: "Expected … because … / Actual …"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version & OS
+      placeholder: "e.g. Python 3.12.3, Linux"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: "I checked the fee/slippage assumptions in the README (default 10 + 5 bps per side)"
+          required: true
+        - label: "This contains no private data, keys, or wallet addresses"
+          required: true

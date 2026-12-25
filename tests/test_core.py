@@ -8,6 +8,7 @@ import unittest
 
 from paper_spread_scanner.core import (
     KillSwitch,
+    break_even_spread_bps,
     fee_amount,
     gross_spread_bps,
     max_drawdown,
@@ -55,6 +56,25 @@ class TestSpread(unittest.TestCase):
             net_spread_bps(0.0, 100.0)
         with self.assertRaises(ValueError):
             net_spread(100.0, -1.0, quantity=1.0)
+
+
+class TestBreakEvenSpread(unittest.TestCase):
+    def test_zero_costs_break_even_is_zero(self):
+        self.assertAlmostEqual(break_even_spread_bps(0.0, 0.0), 0.0)
+
+    def test_default_costs_break_even_about_30_bps_and_net_zero(self):
+        be = break_even_spread_bps()  # 10 + 5 bps/Seite
+        self.assertAlmostEqual(be, 30.045, places=2)
+        # Bei genau diesem Brutto-Spread ist netto ≈ 0 (Messung).
+        self.assertAlmostEqual(net_spread_bps(100.0, 100.0 * (1 + be / 10_000)), 0.0, places=6)
+        # Knapp darunter netto negativ, knapp darüber netto positiv.
+        self.assertLess(net_spread_bps(100.0, 100.0 * (1 + (be - 1) / 10_000)), 0.0)
+        self.assertGreater(net_spread_bps(100.0, 100.0 * (1 + (be + 1) / 10_000)), 0.0)
+
+    def test_break_even_rejects_invalid_costs(self):
+        for fee, slip in ((-1.0, 5.0), (float("nan"), 5.0), (10.0, float("inf")), (6_000.0, 6_000.0)):
+            with self.assertRaises(ValueError):
+                break_even_spread_bps(fee, slip)
 
 
 class TestDrawdownAndKillSwitch(unittest.TestCase):

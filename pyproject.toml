@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paper-spread-scanner"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline paper-trading spread scanner: net-spread, drawdown and kill-switch math. No orders, no API keys."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,13 +13,15 @@ authors = [{ name = "BleXx96" }]
 keywords = ["paper-trading", "spread", "backtesting", "risk-management"]
 classifiers = [
     "Programming Language :: Python :: 3",
-        "License :: OSI Approved :: MIT License",
-            "Topic :: Office/Business :: Financial :: Investment",
-            ]
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
 
-            [project.scripts]
-            paper-spread-scanner = "paper_spread_scanner.demo:run_demo"
+[project.scripts]
+paper-spread-scanner = "paper_spread_scanner.demo:main"
 
-            [tool.setuptools.packages.find]
-            where = ["src"]
-            
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Repository = "https://github.com/BleXx96/paper-spread-scanner"

@@ -1,0 +1,9 @@
+# SYNTHETIC sample data - invented prices, not market data, not real quotes.
+# Paper measurement only: no orders, no keys, no network, no profit claim.
+pair,buy_price,sell_price
+SYNTH-BTC/USDC,100000.00,100050.00
+SYNTH-BTC/USDC,100000.00,100400.00
+SYNTH-ETH/USDC,3000.00,3001.50
+SYNTH-ETH/USDC,3000.00,2990.00
+SYNTH-SOL/USDC,150.00,150.60
+SYNTH-SOL/USDC,150.00,150.10
