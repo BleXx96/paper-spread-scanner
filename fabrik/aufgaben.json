@@ -1,1 +1,126 @@
-{"agenten":[{"aktiv":true,"aufgabe":"Paper-Trading-Bot ausfuehren (einziger Agent, der Paper-Positionen oeffnet/schliesst)","bewertung":{"ergebnisse":0,"laeufe":0,"letzter_lauf":null,"letztes_ergebnis":null},"geboren":"2026-12-25","kill_nach_tagen_ohne_ergebnis":null,"name":"HANDEL","parameter":{},"takt_minuten":15,"typ":"handel"},{"aktiv":true,"aufgabe":"Setups auf 5 Symbolen pruefen und nur melden, nie handeln","bewertung":{"ergebnisse":0,"laeufe":0,"letzter_lauf":null,"letztes_ergebnis":null},"geboren":"2026-12-25","kill_nach_tagen_ohne_ergebnis":14,"name":"SCAN","parameter":{"symbole":["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT"]},"takt_minuten":15,"typ":"scan"},{"aktiv":true,"aufgabe":"Kurse und Fear-and-Greed-Index sammeln","bewertung":{"ergebnisse":0,"laeufe":0,"letzter_lauf":null,"letztes_ergebnis":null},"geboren":"2026-12-25","kill_nach_tagen_ohne_ergebnis":14,"name":"CRAWLER","parameter":{"symbole":["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT"]},"takt_minuten":60,"typ":"crawler"},{"aktiv":true,"aufgabe":"Offene Paper-Positionen pruefen: Abstand zu Stopp/Ziel, TRAIL-Stufe melden","bewertung":{"ergebnisse":0,"laeufe":0,"letzter_lauf":null,"letztes_ergebnis":null},"geboren":"2026-12-25","kill_nach_tagen_ohne_ergebnis":null,"name":"WAECHTER","parameter":{},"takt_minuten":15,"typ":"waechter"},{"aktiv":true,"aufgabe":"Oeffentliche Bounty-/Chancen-Quellen ohne Anmeldung pruefen, Trefferzahl loggen","bewertung":{"ergebnisse":0,"laeufe":0,"letzter_lauf":null,"letztes_ergebnis":null},"geboren":"2026-12-25","kill_nach_tagen_ohne_ergebnis":14,"name":"RADAR","parameter":{"quellen":[{"feld":"total_count","name":"github-bounty-issues","url":"https://api.github.com/search/issues?q=label%3Abounty+state%3Aopen&per_page=1"}]},"takt_minuten":360,"typ":"radar"},{"aktiv":true,"aufgabe":"Tageszusammenfassung aus Bot-Zustand und Registry schreiben","bewertung":{"ergebnisse":0,"laeufe":0,"letzter_lauf":null,"letztes_ergebnis":null},"geboren":"2026-12-25","kill_nach_tagen_ohne_ergebnis":null,"name":"BERICHT","parameter":{},"takt_minuten":1440,"typ":"bericht"}],"beschreibung":"Agenten-Fabrik: Registry der Regel-Agenten. Neuer Agent = neuer Eintrag mit bekanntem Typ, ohne Codeaenderung. Der Erzeuger (fabrik/erzeuger.py) startet faellige Agenten alle 15 Minuten auf GitHub Actions. Regel-Agenten denken nicht; sie fuehren Regeln aus. Nur oeffentliche Daten, keine Schluessel, kein Echtgeld.","version":1}
+{
+  "agenten": [
+    {
+      "aktiv": true,
+      "aufgabe": "Paper-Trading-Bot ausfuehren (einziger Agent, der Paper-Positionen oeffnet/schliesst)",
+      "bewertung": {
+        "ergebnisse": 1,
+        "laeufe": 1,
+        "letzter_lauf": "2026-12-26T02:17:55.841838+00:00",
+        "letztes_ergebnis": "2026-12-26T02:17:55.841838+00:00"
+      },
+      "geboren": "2026-12-25",
+      "kill_nach_tagen_ohne_ergebnis": null,
+      "name": "HANDEL",
+      "parameter": {},
+      "takt_minuten": 15,
+      "typ": "handel"
+    },
+    {
+      "aktiv": true,
+      "aufgabe": "Setups auf 5 Symbolen pruefen und nur melden, nie handeln",
+      "bewertung": {
+        "ergebnisse": 0,
+        "laeufe": 1,
+        "letzter_lauf": "2026-12-26T02:17:55.841838+00:00",
+        "letztes_ergebnis": null
+      },
+      "geboren": "2026-12-25",
+      "kill_nach_tagen_ohne_ergebnis": 14,
+      "name": "SCAN",
+      "parameter": {
+        "symbole": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "SOLUSDT",
+          "XRPUSDT",
+          "DOGEUSDT"
+        ]
+      },
+      "takt_minuten": 15,
+      "typ": "scan"
+    },
+    {
+      "aktiv": true,
+      "aufgabe": "Kurse und Fear-and-Greed-Index sammeln",
+      "bewertung": {
+        "ergebnisse": 0,
+        "laeufe": 0,
+        "letzter_lauf": null,
+        "letztes_ergebnis": null
+      },
+      "geboren": "2026-12-25",
+      "kill_nach_tagen_ohne_ergebnis": 14,
+      "name": "CRAWLER",
+      "parameter": {
+        "symbole": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "SOLUSDT",
+          "XRPUSDT",
+          "DOGEUSDT"
+        ]
+      },
+      "takt_minuten": 60,
+      "typ": "crawler"
+    },
+    {
+      "aktiv": true,
+      "aufgabe": "Offene Paper-Positionen pruefen: Abstand zu Stopp/Ziel, TRAIL-Stufe melden",
+      "bewertung": {
+        "ergebnisse": 0,
+        "laeufe": 1,
+        "letzter_lauf": "2026-12-26T02:17:55.841838+00:00",
+        "letztes_ergebnis": null
+      },
+      "geboren": "2026-12-25",
+      "kill_nach_tagen_ohne_ergebnis": null,
+      "name": "WAECHTER",
+      "parameter": {},
+      "takt_minuten": 15,
+      "typ": "waechter"
+    },
+    {
+      "aktiv": true,
+      "aufgabe": "Oeffentliche Bounty-/Chancen-Quellen ohne Anmeldung pruefen, Trefferzahl loggen",
+      "bewertung": {
+        "ergebnisse": 0,
+        "laeufe": 0,
+        "letzter_lauf": null,
+        "letztes_ergebnis": null
+      },
+      "geboren": "2026-12-25",
+      "kill_nach_tagen_ohne_ergebnis": 14,
+      "name": "RADAR",
+      "parameter": {
+        "quellen": [
+          {
+            "feld": "total_count",
+            "name": "github-bounty-issues",
+            "url": "https://api.github.com/search/issues?q=label%3Abounty+state%3Aopen&per_page=1"
+          }
+        ]
+      },
+      "takt_minuten": 360,
+      "typ": "radar"
+    },
+    {
+      "aktiv": true,
+      "aufgabe": "Tageszusammenfassung aus Bot-Zustand und Registry schreiben",
+      "bewertung": {
+        "ergebnisse": 0,
+        "laeufe": 0,
+        "letzter_lauf": null,
+        "letztes_ergebnis": null
+      },
+      "geboren": "2026-12-25",
+      "kill_nach_tagen_ohne_ergebnis": null,
+      "name": "BERICHT",
+      "parameter": {},
+      "takt_minuten": 1440,
+      "typ": "bericht"
+    }
+  ],
+  "beschreibung": "Agenten-Fabrik: Registry der Regel-Agenten. Neuer Agent = neuer Eintrag mit bekanntem Typ, ohne Codeaenderung. Der Erzeuger (fabrik/erzeuger.py) startet faellige Agenten alle 15 Minuten auf GitHub Actions. Regel-Agenten denken nicht; sie fuehren Regeln aus. Nur oeffentliche Daten, keine Schluessel, kein Echtgeld.",
+  "version": 1
+}
