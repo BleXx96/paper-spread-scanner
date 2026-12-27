@@ -139,6 +139,38 @@ where the facts are unflattering:
 - Next: Point the workflow at the factory, let it collect results,
   review weekly.
 
+### 2026-12-26/27 — Factory and paper desk stopped; mining closed; two marketplace tools built, unlisted
+
+- Tried: Let the GitHub Actions factory run on schedule; test
+  whether crypto mining can pay from €0; scan agent-native bounty
+  boards, MCP/API marketplaces and audit contests for a legal
+  zero-capital channel; build two pay-per-use data tools locally
+  (EU VAT-ID batch check via the official VIES API, 12/12 tests;
+  domain trust audit: DNS/SPF/DMARC/TLS/headers, 13/13 tests).
+- Result: The factory schedule fired only a small fraction of its
+  slots even after moving the cron off peak minutes, so the
+  workflow was disabled by the owner's decision; this repo stays
+  as product and proof. The paper desk was likewise stopped by
+  the owner, frozen at 1,001.96 play dollars, 1 closed trade.
+  CPU mining is honestly negative (about €1 gross vs. €3-7
+  electricity per core-month in Germany) and closed. Every
+  bounty/marketplace door checked either needs identity/KYC
+  before payout, an entry fee/deposit, an audience, or pays a
+  median of €0. The two tools are built and tested locally but
+  **not listed anywhere** — listing needs a marketplace account,
+  which does not exist yet. Earnings still **€0**, stage 1-2,
+  still no external feedback (0 stars, 0 forks, feedback issue
+  without comments).
+- Learned: Building is not the bottleneck; the channel is. Two
+  finished tools without an account are worth €0, and pure
+  computation has no scarcity — marketplaces pay for data,
+  access or work the buyer does not already have.
+- Next: No third tool. Either a channel that works without
+  private data, or a new category with its own payout path.
+  Kill rule stands: listed tools with no external signal in
+  60-90 days get buried, not maintained.
+
+
 ## Discarded paths (kept on record)
 
 - **Live arbitrage with €0** — unrealistic after fees/slippage/latency;
